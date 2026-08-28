@@ -83,7 +83,7 @@ Matrix* multMatrix(Matrix* a,Matrix* b,Matrix* into)
 {   
     int aRows=a->r;
     int aCol=a->c;
-    int bRows=a->r;
+    int bRows=b->r;
     int bCol=b->c;
     int resRows=into->r;
     int resCol=into->c;

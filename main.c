@@ -32,10 +32,6 @@ int main(int argc,char* argv[])
       printf("Wrong filenames. Couldn't load matrices [%s,%s]\n",argv[1],argv[2]);
       exit(2);
    }
-Matrix* newm= makeMatrix(a->r, b->c);
-Matrix* res=multMatrix(a, b, newm);
-int r=a->r;
-int c=b->c;
 const char* zone="/memzone11";
 int mapsz=sizeMatrix(a->r, b->c);
 int pg=(mapsz/4096)+1;
@@ -47,8 +43,11 @@ memset(ptr, 0, mapsz);
 Matrix* into=makeMatrixMap(ptr, a->r, b->c);
 parMultMatrix(nbW,s, a, b, into);
 printMatrix(into);
-freeMatrix(into);
-munmap(into, 4096);
+munmap(ptr, pg*4096);
 sem_close(s);
+shm_unlink(zone);
+sem_unlink("/sem1");
+freeMatrix(a);
+freeMatrix(b);
 return 0;
 }
